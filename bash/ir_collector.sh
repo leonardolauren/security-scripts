@@ -38,3 +38,9 @@ cat /etc/crontab >"$OUT_DIR/crontab.txt" 2>&1
 echo "[*] Collecting recent users"
 
 tail -n 15 /etc/passwd >"$OUT_DIR/recent_users.txt" 2>&1
+
+ARCHIVE=${OUT_DIR}.tar.gz
+
+tar -czf "$ARCHIVE" "$OUT_DIR"  && rm -rf "$OUT_DIR"
+
+echo "[+] Triage complete! Archive saved to: $ARCHIVE"
